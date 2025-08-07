@@ -1,0 +1,32 @@
+spring:
+   cloud:
+     stream:
+       function:
+         definition: stockEventConsumer
+       bindings:
+         stockEventConsumer-in-0:
+           destination: stock.events            # exchange name
+           group: stock-processor               # queue becomes stock.events.stock-processor (unless queueNameGroupOnly=true)
+           binder: rabbit
+       binders:
+         rabbit:
+           type: rabbit
+           environment:
+             spring:
+               rabbitmq:
+                 host: localhost
+                 port: 5672
+                 username: guest
+                 password: guest
+     rabbit:
+       bindings:
+         stockEventConsumer-in-0:
+           consumer:
+             prefetch: 100
+             concurrency: 3
+             autoBindDlq: true
+             republishToDlq: true
+             queueNameGroupOnly: false
+   data:
+     mongodb:
+       uri: mongodb://localhost:27017/stockdb

@@ -1,0 +1,46 @@
+########################################
+# IntelliJ IDEA
+########################################
+.idea/               # all project-level settings
+*.iml                # module files
+*.iws
+.idea_modules/
+
+########################################
+# Maven / Gradle build output
+########################################
+/target/             # Maven build directory
+/.mvn/wrapper/maven-wrapper.jar
+/.mvn/wrapper/maven-wrapper.properties
+!.mvn/wrapper/maven-wrapper.gradle
+
+########################################
+# Logs & local runtime files
+########################################
+*.log
+*.tmp
+*.swp
+
+########################################
+# OS-specific junk
+########################################
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+########################################
+# IDEs & tooling (optional extras)
+########################################
+# VS Code
+.vscode/
+
+# Eclipse
+.project
+.classpath
+.settings/
